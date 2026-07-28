@@ -1,0 +1,12 @@
+node_modules
+dist
+package-lock.json
+.venv
+__pycache__
+*.pyc
+*.egg-info
+backend/uploads/*
+!backend/uploads/.gitkeep
+.env
+.vscode
+.idea
