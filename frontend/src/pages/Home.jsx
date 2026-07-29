@@ -7,11 +7,20 @@ import Dots from "../components/Dots.jsx";
 export default function Home() {
   const [ideas, setIdeas] = useState([]);
   const [active, setActive] = useState(0);
+  const [bgMode, setBgMode] = useState(
+    () => localStorage.getItem("bgMode") || "gradient"
+  );
   const trackRef = useRef(null);
 
   useEffect(() => {
     api.getIdeas().then(setIdeas).catch(() => {});
   }, []);
+
+  const toggleBg = () => {
+    const next = bgMode === "gradient" ? "plain" : "gradient";
+    setBgMode(next);
+    localStorage.setItem("bgMode", next);
+  };
 
   const scrollToIndex = (index) => {
     const track = trackRef.current;
@@ -40,7 +49,7 @@ export default function Home() {
   };
 
   return (
-    <div className="feed-page">
+    <div className={`feed-page bg-${bgMode}`}>
       <Navbar />
 
       {ideas.length > 0 && (
@@ -68,6 +77,10 @@ export default function Home() {
       </div>
 
       <Dots count={ideas.length} active={active} />
+
+      <button className="icon-btn bg-toggle-btn" onClick={toggleBg} title="Сменить фон">
+        {bgMode === "gradient" ? "◐" : "◑"}
+      </button>
     </div>
   );
 }

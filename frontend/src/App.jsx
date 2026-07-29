@@ -6,7 +6,6 @@ import IdeaDetail from "./pages/IdeaDetail.jsx";
 import CreateIdea from "./pages/CreateIdea.jsx";
 import EditIdea from "./pages/EditIdea.jsx";
 import Login from "./pages/Login.jsx";
-import Register from "./pages/Register.jsx";
 
 export const AuthContext = createContext(null);
 export const useAuth = () => useContext(AuthContext);
@@ -48,7 +47,6 @@ export default function App() {
     <AuthContext.Provider value={{ user, setUser, loading, login, logout }}>
       <Routes>
         <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
         <Route
           path="/"
           element={

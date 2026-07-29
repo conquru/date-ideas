@@ -6,15 +6,9 @@ from pydantic import BaseModel
 class UserOut(BaseModel):
     id: int
     username: str
-    avatar_url: Optional[str] = None
 
     class Config:
         from_attributes = True
-
-
-class RegisterIn(BaseModel):
-    username: str
-    password: str
 
 
 class LoginIn(BaseModel):
@@ -40,4 +34,3 @@ class IdeaOut(BaseModel):
     description: Optional[str] = None
     created_at: datetime
     username: str
-    avatar_url: Optional[str] = None

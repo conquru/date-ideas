@@ -15,15 +15,6 @@ async function handle(res) {
 }
 
 export const api = {
-  fileUrl: (path) => (path ? `${API_URL}${path}` : null),
-
-  register: (username, password) =>
-    fetch(`${API_URL}/api/auth/register`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ username, password }),
-    }).then(handle),
-
   login: (username, password) =>
     fetch(`${API_URL}/api/auth/login`, {
       method: "POST",
@@ -32,16 +23,6 @@ export const api = {
     }).then(handle),
 
   me: () => fetch(`${API_URL}/api/auth/me`, { headers: authHeaders() }).then(handle),
-
-  updateAvatar: (file) => {
-    const form = new FormData();
-    form.append("avatar", file);
-    return fetch(`${API_URL}/api/auth/avatar`, {
-      method: "PUT",
-      headers: authHeaders(),
-      body: form,
-    }).then(handle);
-  },
 
   getIdeas: () => fetch(`${API_URL}/api/ideas`, { headers: authHeaders() }).then(handle),
 

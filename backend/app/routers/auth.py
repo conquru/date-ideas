@@ -1,34 +1,40 @@
-import os
-import uuid
-from fastapi import APIRouter, Depends, HTTPException, UploadFile, File
+from datetime import datetime, timedelta
+from collections import defaultdict
+from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlalchemy.orm import Session
 from .. import models, schemas
 from ..database import get_db
-from ..security import hash_password, verify_password, create_token, get_current_user
+from ..security import verify_password, create_token, get_current_user
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 
-UPLOAD_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "uploads")
+MAX_ATTEMPTS = 5
+LOCKOUT_WINDOW = timedelta(minutes=15)
+_failed_attempts = defaultdict(list)
 
 
-@router.post("/register", response_model=schemas.TokenOut)
-def register(data: schemas.RegisterIn, db: Session = Depends(get_db)):
-    existing = db.query(models.User).filter(models.User.username == data.username).first()
-    if existing:
-        raise HTTPException(status_code=409, detail="Пользователь уже существует")
+def _check_rate_limit(key: str):
+    now = datetime.utcnow()
+    attempts = [t for t in _failed_attempts[key] if now - t < LOCKOUT_WINDOW]
+    _failed_attempts[key] = attempts
+    if len(attempts) >= MAX_ATTEMPTS:
+        raise HTTPException(
+            status_code=429, detail="Слишком много попыток входа, попробуйте позже"
+        )
 
-    user = models.User(username=data.username, password_hash=hash_password(data.password))
-    db.add(user)
-    db.commit()
-    db.refresh(user)
 
-    return {"token": create_token(user.id), "user": user}
+def _register_failure(key: str):
+    _failed_attempts[key].append(datetime.utcnow())
 
 
 @router.post("/login", response_model=schemas.TokenOut)
-def login(data: schemas.LoginIn, db: Session = Depends(get_db)):
+def login(data: schemas.LoginIn, request: Request, db: Session = Depends(get_db)):
+    key = f"{request.client.host}:{data.username}"
+    _check_rate_limit(key)
+
     user = db.query(models.User).filter(models.User.username == data.username).first()
     if not user or not verify_password(data.password, user.password_hash):
+        _register_failure(key)
         raise HTTPException(status_code=401, detail="Неверный логин или пароль")
 
     return {"token": create_token(user.id), "user": user}
@@ -36,22 +42,4 @@ def login(data: schemas.LoginIn, db: Session = Depends(get_db)):
 
 @router.get("/me", response_model=schemas.UserOut)
 def me(user: models.User = Depends(get_current_user)):
-    return user
-
-
-@router.put("/avatar", response_model=schemas.UserOut)
-def update_avatar(
-    avatar: UploadFile = File(...),
-    user: models.User = Depends(get_current_user),
-    db: Session = Depends(get_db),
-):
-    ext = os.path.splitext(avatar.filename)[1]
-    filename = f"{uuid.uuid4()}{ext}"
-    os.makedirs(UPLOAD_DIR, exist_ok=True)
-    with open(os.path.join(UPLOAD_DIR, filename), "wb") as f:
-        f.write(avatar.file.read())
-
-    user.avatar_url = f"/uploads/{filename}"
-    db.commit()
-    db.refresh(user)
     return user

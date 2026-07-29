@@ -17,10 +17,10 @@ services:
     environment:
       DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
       JWT_SECRET: ${JWT_SECRET}
+      PASSWORD_PEPPER: ${PASSWORD_PEPPER}
+      FRONTEND_ORIGIN: ${FRONTEND_ORIGIN}
     depends_on:
       - db
-    volumes:
-      - uploads_data:/app/uploads
     ports:
       - "8000:8000"
   frontend:

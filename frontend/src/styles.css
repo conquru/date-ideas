@@ -1,10 +1,13 @@
 :root {
-  --bg: #fdf6f2;
+  --bg: #f7e9e2;
+  --bg-plain: #f5e2d6;
+  --bg-gradient: linear-gradient(135deg, #f7e9e2 0%, #f6d9de 55%, #ecc9d6 100%);
   --pink: #f6d9de;
   --lavender: #e3dcf5;
   --mint: #dcf0e6;
   --text: #4a4451;
   --text-light: #8a8390;
+  --heart-color: #d94f6b;
   --card-radius: 24px;
   --shadow: 0 8px 24px rgba(150, 130, 160, 0.15);
 }
@@ -75,64 +78,8 @@ textarea {
   background: var(--pink);
 }
 
-.profile {
-  position: relative;
-}
-
-.avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  overflow: hidden;
-  background: var(--lavender);
-  box-shadow: var(--shadow);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.avatar-placeholder {
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: #fff;
-}
-
-.profile-dropdown {
-  position: absolute;
-  right: 0;
-  top: 48px;
-  background: #fff;
-  border-radius: 16px;
-  box-shadow: var(--shadow);
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 170px;
-}
-
-.profile-name {
-  font-weight: 600;
-  margin: 0 0 4px 0;
-}
-
-.profile-dropdown button {
-  background: var(--bg);
-  border-radius: 10px;
-  padding: 8px 10px;
-  text-align: left;
-  color: var(--text);
-}
-
-.profile-dropdown button:hover {
-  background: var(--pink);
+.logout-btn {
+  color: #c0607a;
 }
 
 /* ----- Feed ----- */
@@ -141,6 +88,21 @@ textarea {
   width: 100vw;
   position: relative;
   overflow: hidden;
+}
+
+.feed-page.bg-plain {
+  background: var(--bg-plain);
+}
+
+.feed-page.bg-gradient {
+  background: var(--bg-gradient);
+}
+
+.bg-toggle-btn {
+  position: fixed;
+  bottom: 32px;
+  right: 40px;
+  font-size: 22px;
 }
 
 .feed-track {
@@ -165,17 +127,65 @@ textarea {
   padding: 90px 60px;
 }
 
-.idea-card {
+.idea-card-wrapper {
+  position: relative;
   width: 100%;
   max-width: 420px;
   height: 100%;
   max-height: 560px;
   margin: 0 auto;
+}
+
+.card-hearts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.heart {
+  position: absolute;
+  color: var(--heart-color);
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.15));
+}
+
+.heart-tl {
+  top: -12px;
+  left: -10px;
+  font-size: 22px;
+  transform: rotate(-15deg);
+}
+
+.heart-tr {
+  top: -18px;
+  right: 10px;
+  font-size: 30px;
+  transform: rotate(15deg);
+}
+
+.heart-tr2 {
+  top: -4px;
+  right: -14px;
+  font-size: 24px;
+  transform: rotate(35deg);
+}
+
+.heart-bl {
+  bottom: -14px;
+  left: 28px;
+  font-size: 20px;
+  transform: rotate(-20deg);
+}
+
+.idea-card {
+  width: 100%;
+  height: 100%;
   border-radius: var(--card-radius);
   border: 1px solid #ece1e8;
-  background: #fff;
+  background-size: cover;
+  background-position: center;
   box-shadow: var(--shadow);
-  padding: 40px 32px;
+  padding: 40px 32px 56px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -183,6 +193,18 @@ textarea {
   text-align: center;
   gap: 12px;
   cursor: pointer;
+  position: relative;
+  z-index: 1;
+}
+
+.idea-card-author {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-light);
 }
 
 .idea-card h2 {
@@ -330,13 +352,20 @@ textarea {
   color: var(--text);
 }
 
-.detail-card {
+.detail-card-wrapper {
+  position: relative;
   max-width: 600px;
   margin: 0 auto;
-  background: #fff;
+}
+
+.detail-card {
+  background-size: cover;
+  background-position: center;
   border-radius: var(--card-radius);
   box-shadow: var(--shadow);
   padding: 40px;
+  position: relative;
+  z-index: 1;
 }
 
 .detail-card h1 {
@@ -351,6 +380,12 @@ textarea {
 .detail-description {
   line-height: 1.6;
   margin: 0;
+}
+
+.detail-author {
+  margin: 20px 0 0 0;
+  font-size: 13px;
+  color: var(--text-light);
 }
 
 .edit-btn {

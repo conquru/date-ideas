@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { api } from "../api.js";
 import { useAuth } from "../App.jsx";
 
@@ -39,9 +39,6 @@ export default function Login() {
         />
         {error && <p className="error">{error}</p>}
         <button type="submit">Войти</button>
-        <p className="auth-switch">
-          Нет аккаунта? <Link to="/register">Зарегистрироваться</Link>
-        </p>
       </form>
     </div>
   );

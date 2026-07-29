@@ -1,4 +1,6 @@
 import os
+import hmac
+import hashlib
 from datetime import datetime, timedelta
 from jose import jwt, JWTError
 from passlib.context import CryptContext
@@ -11,16 +13,24 @@ from . import models
 JWT_SECRET = os.getenv("JWT_SECRET", "change_me")
 ALGORITHM = "HS256"
 
+PEPPER = os.getenv("PASSWORD_PEPPER", "change_me_pepper")
+
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 bearer = HTTPBearer()
 
 
+def _apply_pepper(password: str) -> str:
+    # HMAC с секретным pepper (хранится только в .env, не в БД) —
+    # даже если хеши из базы утекут, без pepper их нельзя проверить offline-перебором
+    return hmac.new(PEPPER.encode(), password.encode(), hashlib.sha256).hexdigest()
+
+
 def hash_password(password: str) -> str:
-    return pwd_context.hash(password)
+    return pwd_context.hash(_apply_pepper(password))
 
 
 def verify_password(password: str, password_hash: str) -> bool:
-    return pwd_context.verify(password, password_hash)
+    return pwd_context.verify(_apply_pepper(password), password_hash)
 
 
 def create_token(user_id: int) -> str:

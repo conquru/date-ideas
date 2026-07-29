@@ -17,7 +17,6 @@ def to_idea_out(idea: models.Idea) -> schemas.IdeaOut:
         description=idea.description,
         created_at=idea.created_at,
         username=idea.user.username,
-        avatar_url=idea.user.avatar_url,
     )
 
 
