@@ -1,10 +1,8 @@
 :root {
-  --bg: #f7e9e2;
-  --bg-plain: #f5e2d6;
-  --bg-gradient: linear-gradient(135deg, #f7e9e2 0%, #f6d9de 55%, #ecc9d6 100%);
+  --bg: #fdf5f4;
   --pink: #f6d9de;
   --lavender: #e3dcf5;
-  --mint: #dcf0e6;
+  --mint: #fdf5f4;
   --text: #4a4451;
   --text-light: #8a8390;
   --heart-color: #d94f6b;
@@ -78,31 +76,12 @@ textarea {
   background: var(--pink);
 }
 
-.logout-btn {
-  color: #c0607a;
-}
-
 /* ----- Feed ----- */
 .feed-page {
   height: 100vh;
   width: 100vw;
   position: relative;
   overflow: hidden;
-}
-
-.feed-page.bg-plain {
-  background: var(--bg-plain);
-}
-
-.feed-page.bg-gradient {
-  background: var(--bg-gradient);
-}
-
-.bg-toggle-btn {
-  position: fixed;
-  bottom: 32px;
-  right: 40px;
-  font-size: 22px;
 }
 
 .feed-track {

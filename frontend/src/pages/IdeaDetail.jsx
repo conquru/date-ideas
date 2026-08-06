@@ -2,8 +2,9 @@ import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { api } from "../api.js";
 import CardHearts from "../components/CardHearts.jsx";
-import waveA from "../assets/wave-1.svg";
-import waveB from "../assets/wave-2.svg";
+
+const WAVE_A = "/images/wave-1.jpg";
+const WAVE_B = "/images/wave-2.jpg";
 
 export default function IdeaDetail() {
   const { id } = useParams();
@@ -16,7 +17,7 @@ export default function IdeaDetail() {
 
   if (!idea) return null;
 
-  const wave = idea.id % 2 === 0 ? waveA : waveB;
+  const wave = idea.id % 2 === 0 ? WAVE_A : WAVE_B;
 
   return (
     <div className="detail-page">
@@ -29,7 +30,7 @@ export default function IdeaDetail() {
         <div
           className="detail-card"
           style={{
-            backgroundImage: `linear-gradient(rgba(255,255,255,0.55), rgba(255,255,255,0.55)), url(${wave})`,
+            backgroundImage: `url('${wave}')`,
           }}
         >
           <h1>{idea.title}</h1>

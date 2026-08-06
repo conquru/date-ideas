@@ -1,12 +1,13 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import CardHearts from "./CardHearts.jsx";
-import waveA from "../assets/wave-1.svg";
-import waveB from "../assets/wave-2.svg";
+
+const WAVE_A = "/images/wave-1.jpg";
+const WAVE_B = "/images/wave-2.jpg";
 
 export default function IdeaCard({ idea }) {
   const navigate = useNavigate();
-  const wave = idea.id % 2 === 0 ? waveA : waveB;
+  const wave = idea.id % 2 === 0 ? WAVE_A : WAVE_B;
 
   return (
     <div className="idea-card-wrapper">
@@ -14,7 +15,7 @@ export default function IdeaCard({ idea }) {
       <div
         className="idea-card"
         style={{
-          backgroundImage: `linear-gradient(rgba(255,255,255,0.55), rgba(255,255,255,0.55)), url(${wave})`,
+          backgroundImage: `linear-gradient(rgba(255,255,255,0.3), rgba(255,255,255,0.3)), url(${wave})`,
         }}
         onClick={() => navigate(`/ideas/${idea.id}`)}
       >

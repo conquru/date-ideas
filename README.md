@@ -37,9 +37,9 @@ docker compose up -d --build
 
 3. Создай двух пользователей (регистрации в интерфейсе нет специально):
 ```bash
-docker compose exec backend python -m app.seed
+docker compose exec -it backend python -m app.seed
 ```
-Скрипт спросит имя и пароль для каждого из двух аккаунтов.
+Скрипт спросит имя и пароль для каждого из двух аккаунтов (минимум 8 символов). Пароль вводится обычным текстом (виден на экране) — это осознанный компромисс ради надёжной работы через `docker exec`.
 
 4. Проверь:
 - backend: http://localhost:8000/api/health
@@ -67,7 +67,7 @@ pip install -r requirements.txt
 python -m app.seed
 uvicorn app.main:app --reload --port 8000
 ```
-Переменные окружения — в `backend/.env` (`DATABASE_URL`, `JWT_SECRET`, `FRONTEND_ORIGIN`).
+Переменные окружения — в `backend/.env` (`DATABASE_URL`, `JWT_SECRET`, `PASSWORD_PEPPER`, `FRONTEND_ORIGIN`).
 
 **Frontend**
 ```bash
